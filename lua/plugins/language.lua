@@ -108,24 +108,6 @@ return {
 		end,
 	},
 	{
-		"WhoIsSethDaniel/mason-tool-installer.nvim",
-		lazy = false,
-		dependencies = {
-			{ "williamboman/mason.nvim", lazy = false, config = true },
-		},
-		opts = function(_, opts)
-			opts.ensure_installed = opts.ensure_installed or {}
-
-			for server_name, server_opts in pairs(lsp_servers) do
-				if server_opts.no_install == nil or not server_opts.no_install then
-					table.insert(opts.ensure_installed, server_name)
-				end
-			end
-
-			vim.list_extend(opts.ensure_installed, formatters)
-		end,
-	},
-	{
 		"neovim/nvim-lspconfig",
 		dependencies = {
 			"saghen/blink.cmp",
@@ -148,7 +130,7 @@ return {
 			formatters_by_ft = {
 				lua = { "stylua" },
 				python = { "ruff_format" },
-				markdown = { "prettierd" },
+				markdown = { "rumdl" },
 				typst = { "typstyle" },
 				javascript = { "prettierd" },
 				typescript = { "prettierd" },
