@@ -48,10 +48,8 @@ local lsp_servers = {
 			},
 		},
 	},
+	tsc = {},
 	superhtml = {},
-	["typescript-language-server"] = {
-		alt = "ts_ls",
-	},
 	["css-lsp"] = {
 		alt = "cssls",
 	},
