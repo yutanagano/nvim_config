@@ -1,4 +1,4 @@
--- Declare LSP servers and formatters to install
+-- Declare LSP servers to set up for nvim
 
 local lsp_servers = {
 	-- server_name = {
@@ -23,17 +23,7 @@ local lsp_servers = {
 			},
 		},
 	},
-	pyright = {
-		opts = {
-			settings = {
-				python = {
-					analysis = {
-						typeCheckingMode = "off",
-					},
-				},
-			},
-		},
-	},
+	ty = {},
 	texlab = {},
 	["markdown-oxide"] = {
 		alt = "markdown_oxide",
@@ -68,14 +58,6 @@ local lsp_servers = {
 	tinymist = {},
 	clangd = {},
 	esbonio = { no_install = true },
-}
-
-local formatters = {
-	"stylua",
-	"ruff",
-	"prettierd",
-	"typstyle",
-	"taplo",
 }
 
 return {
@@ -132,10 +114,10 @@ return {
 				python = { "ruff_format" },
 				markdown = { "rumdl" },
 				typst = { "typstyle" },
-				javascript = { "prettierd" },
-				typescript = { "prettierd" },
-				css = { "prettierd" },
-				scss = { "prettierd" },
+				javascript = { "biome-check" },
+				typescript = { "biome-check" },
+				css = { "biome-check" },
+				scss = { "biome-check" },
 				toml = { "taplo" },
 			},
 			default_format_opts = { lsp_format = "fallback", timeout_ms = 500 },
